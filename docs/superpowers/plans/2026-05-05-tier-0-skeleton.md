@@ -1008,7 +1008,7 @@ COMMIT
   "authors": [
     {
       "name": "fresh-fx59",
-      "email": "fresh.fx59@gmail.com",
+      "email": "you@example.com",
       "maintainer": true
     }
   ],

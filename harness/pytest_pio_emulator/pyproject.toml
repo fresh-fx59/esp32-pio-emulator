@@ -7,7 +7,7 @@ name = "pytest-pio-emulator"
 version = "0.1.0"
 description = "Pytest plugin for esp32-pio-emulator: spawns a PIO native test binary as a subprocess and exposes a dut fixture."
 requires-python = ">=3.10"
-authors = [{name = "fresh-fx59", email = "fresh.fx59@gmail.com"}]
+authors = [{name = "fresh-fx59", email = "5788874+fresh-fx59@users.noreply.github.com"}]
 license = {text = "MIT"}
 dependencies = [
     "pytest>=7.0",
