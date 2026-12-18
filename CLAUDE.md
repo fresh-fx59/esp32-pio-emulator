@@ -74,8 +74,8 @@ esp32-pio-emulator/
 - `AGENTS.md` defines durable preferences (subagent-driven plan execution, TDD default,
   small commits, per-step verify-and-document, spec-drift policy, decide-under-uncertainty,
   critique-once).
-- For new tier work: refresh spec → writing-plans skill → execute (subagent-driven by
-  default) → verify → commit → push → tag → next.
+- For new tier work: refresh spec → writing-plans skill → execute (subagent-driven for
+  well-scoped tasks) → verify → commit → push → tag → next.
 - Operator authorized sustained autonomous mode — do not prompt between phases. Surface
   only on real blockers or destructive actions.
 
