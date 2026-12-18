@@ -6,11 +6,12 @@ project-wide rules.
 
 ## Execution defaults
 
-- **Plan execution mode: subagent-driven.** Dispatch one fresh subagent per plan task, with
-  a review checkpoint between tasks. Do not ask the user to choose execution mode — proceed
-  with subagents unless the user explicitly overrides.
+- **Plan execution mode: subagent-driven for well-scoped tasks.** When a plan task has a clear
+  spec, isolated files and clear acceptance, dispatch a fresh subagent with a review checkpoint
+  between tasks. Work inline on small or tightly coupled tasks, coordination, design decisions,
+  code review and stitching subagent outputs. Do not ask the user to choose execution mode.
 - **TDD is the default** for original code we write (the C++ core, platform adapter, harness
-  code, and — from T2 — the Python pytest-embedded plugin). Configuration files
+  code, and the Python pytest-embedded plugin). Configuration files
   (`platformio.ini`, `library.json`, CI YAML) are validated by their build/run output, not
   by TDD.
 - **Small, reviewable commits.** One concept per commit. Never `--no-verify`, never
@@ -37,9 +38,6 @@ project-wide rules.
   the commit message body or — if architecturally significant — as an ADR. Escalate to the
   operator only on genuinely irreversible decisions (license selection, public-release
   blockers, data deletion).
-- **Subagent-first dispatch.** When a plan task is well-scoped (clear spec, isolated files,
-  clear acceptance), dispatch a fresh subagent rather than working inline. Reserve inline
-  work for coordination, design decisions, code review, and stitching subagent outputs.
 - **Critique-once on every questionable step.** Operator explicitly reinforced this: not
   just headline architectural decisions, but ordinary implementation choices (mocking
   library, CI image, naming convention) get the one-pass critique when the right move
@@ -57,11 +55,11 @@ docs; don't let them drift.
 
 | Change | Touch these docs |
 |---|---|
-| New public API in `core/include/esp32sim/` | `docs/user/reference/sim-api.md` (or peripheral-specific reference) |
-| New supported Arduino API in `platforms/arduino-esp32/` | `docs/user/reference/supported-arduino-apis.md` |
-| New peripheral fake under `peripherals/` | `docs/user/reference/peripherals.md`, `docs/user/how-to/fake-an-i2c-sensor.md` (T2+) |
+| New public API in `include/esp32sim/` | `docs/user/reference/sim-api.md` (or peripheral-specific reference) |
+| New supported Arduino API in `src/platforms/arduino_esp32/` | `docs/user/reference/supported-arduino-apis.md` |
+| New peripheral fake under `src/peripherals/` (header in `include/peripherals/`) | `docs/user/reference/peripherals.md`, `docs/user/how-to/fake-an-i2c-sensor.md` |
 | Test-authoring pattern changes | `docs/user/tutorials/your-first-test.md`, relevant how-tos |
-| Pytest plugin behavior changes (T2+) | `docs/user/how-to/use-pytest-embedded.md`, `docs/dev/reference/control-protocol.md` |
+| Pytest plugin behavior changes | `docs/user/how-to/use-pytest-embedded.md`, `docs/dev/reference/pytest-plugin-architecture.md` (and `control-protocol.md` once T2.5 lands) |
 | ESP32 variant fidelity gap discovered | `docs/user/explanation/variant-fidelity.md` |
 | New tier shipped | master design spec § "Tier roadmap" status, `README.md` status table, `CHANGELOG.md` |
 | Significant architectural choice made or reversed | New ADR under `docs/decisions/NNNN-<slug>.md` *before* the implementing commit lands. ADRs are immutable — supersede with new ADR, never edit. |
@@ -83,8 +81,8 @@ copies must be a link, not a duplicate — duplicated facts will drift.
 | Primary target ESP32 variant | **ESP32-S3** ([ADR-0001](docs/decisions/0001-esp32-s3-primary-target.md)) |
 | Primary framework | Arduino-on-ESP32 (`framework = arduino`, `platform = espressif32`); ESP-IDF adapter is post-v1 |
 | C++ standard | `gnu++17` |
-| Test framework | Unity (PlatformIO default) for in-process tests; pytest-embedded service plugin for out-of-process scenario tests (T2+) |
-| Python tooling | `ruff` for lint+format. Lands in T2 with the pytest-embedded plugin. |
+| Test framework | Unity (PlatformIO default) for in-process tests; pytest-embedded service plugin for out-of-process scenario tests |
+| Python tooling | `ruff` for lint+format (configured in `pyproject.toml`). |
 | ArduinoFake position | Not shipped as a `lib_deps`. See [ADR-0003](docs/decisions/0003-supersede-arduinofake-coexistence.md). |
 | License | MIT (see `LICENSE`) |
 | Supported host OS | Ubuntu 22.04+, macOS 13+. Windows via WSL2 documented as untested until verified. |
